@@ -1,0 +1,6 @@
+prediction,proba_Dropout,proba_Enrolled,proba_Graduate
+Dropout,0.78,0.045,0.175
+Graduate,0.08,0.025,0.895
+Dropout,0.975,0.025,0.0
+Graduate,0.06,0.09,0.85
+Graduate,0.05,0.04,0.91

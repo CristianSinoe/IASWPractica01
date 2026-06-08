@@ -1,0 +1,40 @@
+services:
+  entrenamiento:
+    build:
+      context: ./entrenamiento
+    container_name: dropout-entrenamiento
+    volumes:
+      - ./entrenamiento/data:/app/data
+      - ./entrenamiento/models:/app/models
+      - ./entrenamiento/outputs:/app/outputs
+      - ./entrenamiento/src:/app/src
+    profiles:
+      - train
+
+  backend:
+    build:
+      context: ./backend
+    container_name: dropout-backend
+    environment:
+      MODEL_PATH: /app/models/best_model.joblib
+    volumes:
+      - ./entrenamiento/models:/app/models:ro
+      - ./backend/app:/app/app
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: dropout-frontend
+    environment:
+      VITE_API_URL: http://localhost:8000/predict
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
